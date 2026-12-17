@@ -63,6 +63,13 @@ module.exports = [
   },
   {
     files: ['**/*.jsx', 'client/**/*.js'],
+    languageOptions: {
+      globals: {
+        document: 'readonly',
+        window: 'readonly',
+        fetch: 'readonly'
+      }
+    },
     rules: {
       'no-console': 'off',
       'no-unused-vars': 'off',
