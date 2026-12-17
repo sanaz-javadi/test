@@ -1,0 +1,25 @@
+{
+  "name": "authentication-concepts",
+  "version": "1.0.0",
+  "description": "Learn 7 authentication concepts with practical code examples",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test 'tests/**/*.test.js'",
+    "demo:sessions": "node 1-sessions/server.js",
+    "demo:jwt": "node 2-jwt/jwt-example.js",
+    "demo:oauth2": "node 3-oauth2/oauth2-flow.js",
+    "demo:mfa": "node 4-mfa/totp-example.js",
+    "demo:refresh": "node 5-refresh-tokens/refresh-token-flow.js",
+    "demo:hashing": "node 6-password-hashing/hashing-example.js",
+    "demo:storage": "node 7-secure-storage/secure-storage.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "jsonwebtoken": "^9.1.0",
+    "speakeasy": "^2.0.0",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {}
+}
