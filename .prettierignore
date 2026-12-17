@@ -1,0 +1,11 @@
+node_modules
+dist
+build
+*.lock
+*.log
+.env
+.env.local
+.env.*.local
+coverage
+.git
+.DS_Store
