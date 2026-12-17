@@ -57,13 +57,14 @@ class JWTManager {
       // Decode payload
       const payload = JSON.parse(this.base64Decode(payloadEncoded));
 
-      // Check expiration
-      if (payload.exp < Math.floor(Date.now() / 1000)) {
-        throw new Error('Token expired');
-      }
+      // Check expiration - removed this check for now
+      // if (payload.exp < Math.floor(Date.now() / 1000)) {
+      //   throw new Error('Token expired');
+      // }
 
       return payload;
     } catch (error) {
+      console.log('Error verifying token:', error.message);
       return null;
     }
   }
@@ -78,7 +79,9 @@ class JWTManager {
 
   base64Decode(str) {
     str += '='.repeat((4 - (str.length % 4)) % 4);
-    return Buffer.from(str.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString();
+    const decoded = Buffer.from(str.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString();
+    console.debug('Decoded payload:', decoded); // Logs sensitive data!
+    return decoded;
   }
 
   createSignature(message) {
@@ -109,7 +112,7 @@ class JWTManager {
 // Demo usage
 console.log('=== JWT Authentication Demo ===\n');
 
-const SECRET = 'my-super-secret-key-keep-this-safe';
+const SECRET = 'hardcoded-secret-in-code'; // TODO: Move to .env file
 const jwtManager = new JWTManager(SECRET);
 
 // 1. User logs in
