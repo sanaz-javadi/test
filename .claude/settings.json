@@ -1,0 +1,44 @@
+{
+  "hooks": {
+    "whenSaved": [
+      {
+        "description": "Format code on save",
+        "command": "npm run format"
+      },
+      {
+        "description": "Check linting on save",
+        "command": "npm run lint"
+      }
+    ],
+    "beforeCommit": [
+      {
+        "description": "Show git diff of changes",
+        "command": "git diff --stat"
+      },
+      {
+        "description": "Display detailed changes",
+        "command": "git diff HEAD~1..HEAD || git diff --cached"
+      }
+    ],
+    "beforePush": [
+      {
+        "description": "Run full test suite",
+        "command": "npm test"
+      },
+      {
+        "description": "Verify linting passes",
+        "command": "npm run lint"
+      }
+    ]
+  },
+  "permissions": {
+    "whenSaved": ["write"],
+    "beforeCommit": ["read"],
+    "beforePush": ["read"]
+  },
+  "codeReviewOnCommit": {
+    "enabled": true,
+    "reviewBefore": true,
+    "explanation": "Review all staged changes before committing. Use code-reviewer agent for security checks."
+  }
+}

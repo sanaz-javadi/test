@@ -1,8 +1,30 @@
 #!/bin/sh
 . "$(dirname "$0")/_/husky.sh"
 
-# Run linting before push
+echo ""
+echo "📤 Preparing to push to remote..."
+echo ""
+
+# Show commits to be pushed
+echo "📋 Commits to be pushed:"
+git log --oneline @{u}..HEAD 2>/dev/null || git log --oneline -1
+echo ""
+
+# Ask for confirmation
+read -p "✅ Proceed with push? (y/n): " -n 1 -r
+echo
+if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+  echo "❌ Push cancelled"
+  exit 1
+fi
+
+echo ""
+echo "🔍 Running linting checks..."
 npm run lint
 
-# Run tests before push
+echo ""
+echo "🧪 Running tests..."
 npm test
+
+echo ""
+echo "✅ All checks passed! Ready to push."

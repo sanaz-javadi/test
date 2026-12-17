@@ -16,6 +16,7 @@
     "demo:refresh": "node 5-refresh-tokens/refresh-token-flow.js",
     "demo:hashing": "node 6-password-hashing/hashing-example.js",
     "demo:storage": "node 7-secure-storage/secure-storage.js",
+    "review": "bash scripts/review-changes.sh",
     "prepare": "husky"
   },
   "dependencies": {

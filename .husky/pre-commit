@@ -1,2 +1,31 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+echo ""
+echo "🔍 Analyzing your changes..."
+echo ""
+
+# Show files being committed
+echo "📝 Files to be committed:"
+git diff --cached --name-only
+echo ""
+
+# Show statistics
+echo "📊 Summary of changes:"
+git diff --cached --stat
+echo ""
+
+# Ask for confirmation before proceeding
+read -p "✅ Do you want to proceed with these changes? (y/n): " -n 1 -r
+echo
+if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+  echo "❌ Commit cancelled"
+  exit 1
+fi
+
+echo ""
+echo "🔧 Running linting and formatting checks..."
+echo ""
+
 npx lint-staged
 npm run format:check
