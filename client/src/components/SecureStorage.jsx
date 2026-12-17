@@ -53,7 +53,8 @@ Best Practices:
       <h2>🗝️ Concept 7: Secure Storage - Storing Secrets</h2>
 
       <div className={styles.infoBox}>
-        API keys, database passwords, encryption keys - all need secure storage. Never hardcode secrets in code.
+        API keys, database passwords, encryption keys - all need secure storage. Never hardcode
+        secrets in code.
       </div>
 
       <div className={styles.demoSection}>

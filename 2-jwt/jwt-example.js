@@ -1,4 +1,3 @@
-
 // JWT Example - Stateless Token-Based Authentication
 
 // In production, use the 'jsonwebtoken' package:
@@ -31,9 +30,7 @@ class JWTManager {
 
     const headerEncoded = this.base64Encode(JSON.stringify(header));
     const payloadEncoded = this.base64Encode(JSON.stringify(claims));
-    const signature = this.createSignature(
-      `${headerEncoded}.${payloadEncoded}`
-    );
+    const signature = this.createSignature(`${headerEncoded}.${payloadEncoded}`);
 
     return `${headerEncoded}.${payloadEncoded}.${signature}`;
   }
@@ -71,7 +68,8 @@ class JWTManager {
 
   // Helper methods
   base64Encode(str) {
-    return Buffer.from(str).toString('base64')
+    return Buffer.from(str)
+      .toString('base64')
       .replace(/\+/g, '-')
       .replace(/\//g, '_')
       .replace(/=/g, '');
@@ -99,10 +97,10 @@ class JWTManager {
     const value = parseInt(expiresIn);
 
     const times = {
-      's': 1,
-      'm': 60,
-      'h': 3600,
-      'd': 86400
+      s: 1,
+      m: 60,
+      h: 3600,
+      d: 86400
     };
 
     return value * (times[unit] || 3600);

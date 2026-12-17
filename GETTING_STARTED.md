@@ -5,6 +5,7 @@ This project teaches you 7 essential authentication concepts through hands-on co
 ## Quick Start
 
 ### 1. Install Dependencies (Optional)
+
 ```bash
 npm install
 ```
@@ -41,6 +42,7 @@ node 7-secure-storage/secure-storage.js
 ### 3. Read the Code
 
 Each folder contains:
+
 - **README.md**: Concept explanation
 - **Example code**: Working implementation with comments
 - **Key takeaways**: What you should remember
@@ -48,20 +50,20 @@ Each folder contains:
 ## Learning Path
 
 ### Beginner
+
 Start here if you're new to authentication:
+
 1. **Sessions** - Traditional web app authentication
 2. **Password Hashing** - How to store passwords safely
 3. **Secure Storage** - Where to put secrets
 
 ### Intermediate
-Once you understand basics:
-4. **JWT** - Modern stateless authentication
-5. **Refresh Tokens** - Managing token lifecycle
-6. **MFA** - Adding security layers
+
+Once you understand basics: 4. **JWT** - Modern stateless authentication 5. **Refresh Tokens** - Managing token lifecycle 6. **MFA** - Adding security layers
 
 ### Advanced
-Once you're comfortable:
-7. **OAuth 2.0** - Integrating third-party auth
+
+Once you're comfortable: 7. **OAuth 2.0** - Integrating third-party auth
 
 ## Project Structure Explained
 
@@ -95,42 +97,49 @@ authentication/
 ## Key Concepts Summary
 
 ### Sessions (Concept 1)
+
 - **When**: Traditional web apps
 - **How**: Server stores session, sends ID in cookie
 - **Pros**: Complete control, can revoke instantly
 - **Cons**: Doesn't scale across servers easily
 
 ### JWT (Concept 2)
+
 - **When**: APIs and mobile apps
 - **How**: Stateless token with encrypted data
 - **Pros**: Scales easily, self-contained
 - **Cons**: Can't revoke until expiry
 
 ### OAuth 2.0 (Concept 3)
+
 - **When**: Social login (Google, GitHub)
 - **How**: User logs in with third-party, app gets token
 - **Pros**: Users don't share passwords
 - **Cons**: Complex, depends on external provider
 
 ### MFA (Concept 4)
+
 - **When**: Any security-sensitive app
 - **How**: Requires 2+ factors (password + code)
 - **Pros**: Very secure
 - **Cons**: Friction, users can get locked out
 
 ### Refresh Tokens (Concept 5)
+
 - **When**: APIs with long sessions
 - **How**: Short access token + long refresh token
 - **Pros**: Limits damage if token stolen
 - **Cons**: More complex implementation
 
 ### Password Hashing (Concept 6)
+
 - **When**: Always (every login system)
 - **How**: One-way hash with salt
 - **Pros**: Can't recover passwords from hash
 - **Cons**: Brute force is possible (but hard)
 
 ### Secure Storage (Concept 7)
+
 - **When**: Storing secrets
 - **How**: Environment variables, encryption, Vault
 - **Pros**: Secrets protected
@@ -139,6 +148,7 @@ authentication/
 ## Common Patterns
 
 ### 1. User Registration
+
 ```
 1. User enters password
 2. Hash password with bcrypt
@@ -147,6 +157,7 @@ authentication/
 ```
 
 ### 2. User Login with JWT
+
 ```
 1. User enters username/password
 2. Verify password against hash
@@ -157,6 +168,7 @@ authentication/
 ```
 
 ### 3. Protected API Route
+
 ```
 1. Client sends Authorization: Bearer <token>
 2. Server verifies JWT signature
@@ -166,6 +178,7 @@ authentication/
 ```
 
 ### 4. Token Refresh
+
 ```
 1. Access token expires
 2. Client sends refresh token to /refresh endpoint
@@ -175,6 +188,7 @@ authentication/
 ```
 
 ### 5. Social Login (OAuth 2.0)
+
 ```
 1. User clicks "Sign in with Google"
 2. Browser redirects to Google login
@@ -190,36 +204,43 @@ authentication/
 After reading each concept, try these:
 
 ### Session Exercise
+
 1. Add login rate limiting (max 5 attempts per 15 min)
 2. Add session timeout (30 min of inactivity)
 3. Add "remember me" functionality
 
 ### JWT Exercise
+
 1. Add custom claims (like user role)
 2. Implement token blacklist (logout)
 3. Add token refresh endpoint
 
 ### OAuth Exercise
+
 1. Add scope verification
 2. Implement token refresh for OAuth tokens
 3. Handle revocation
 
 ### MFA Exercise
+
 1. Add backup code generation
 2. Add device trust (remember device for 30 days)
 3. Add challenge replay prevention
 
 ### Refresh Token Exercise
+
 1. Implement token rotation
 2. Add device tracking
 3. Add suspicious activity detection
 
 ### Hashing Exercise
+
 1. Implement password strength meter
 2. Add password history (can't reuse)
 3. Add password expiration
 
 ### Storage Exercise
+
 1. Encrypt database passwords
 2. Implement secret rotation
 3. Add audit logging
@@ -238,6 +259,7 @@ These examples are educational. For production:
 ## Security Checklist
 
 Before shipping any authentication:
+
 - [ ] Passwords hashed with bcrypt/scrypt/Argon2
 - [ ] HTTPS everywhere (TLS 1.2+)
 - [ ] Rate limiting on login attempts
@@ -253,11 +275,13 @@ Before shipping any authentication:
 ## Resources
 
 ### Documentation
+
 - [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
 - [JWT Best Practices](https://tools.ietf.org/html/rfc8949)
 - [OAuth 2.0 Security Guide](https://tools.ietf.org/html/draft-ietf-oauth-security-topics)
 
 ### Libraries
+
 - **Sessions**: express-session, passport
 - **JWT**: jsonwebtoken, jose
 - **Hashing**: bcrypt, scrypt, argon2
@@ -276,6 +300,7 @@ Before shipping any authentication:
 ## Questions?
 
 Each concept has a detailed README explaining:
+
 - What the concept is
 - How it works
 - When to use it

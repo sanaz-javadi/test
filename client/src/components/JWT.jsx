@@ -77,7 +77,8 @@ ${JSON.stringify(response.data.payload, null, 2)}
       <h2>🎫 Concept 2: JWT - Stateless Token-Based Auth</h2>
 
       <div className={styles.infoBox}>
-        JWT is a self-contained token that includes user information. The server verifies the signature without storing any state.
+        JWT is a self-contained token that includes user information. The server verifies the
+        signature without storing any state.
       </div>
 
       <div className={styles.demoSection}>
@@ -121,8 +122,8 @@ ${JSON.stringify(response.data.payload, null, 2)}
         <div className={styles.flowDiagram}>
           <div>Header.Payload.Signature</div>
           <div></div>
-          <div>Header: {"{ \"alg\": \"HS256\", \"typ\": \"JWT\" }"}</div>
-          <div>Payload: {"{ \"userId\": \"...\", \"username\": \"...\", \"exp\": \"...\" }"}</div>
+          <div>Header: {'{ "alg": "HS256", "typ": "JWT" }'}</div>
+          <div>Payload: {'{ "userId": "...", "username": "...", "exp": "..." }'}</div>
           <div>Signature: Cryptographic verification</div>
         </div>
       </div>

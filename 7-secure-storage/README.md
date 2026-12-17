@@ -13,18 +13,21 @@
 ## Storage Locations & Security
 
 ### ❌ Never Use
+
 - **Hardcoded in code**: Exposed in git history
 - **Committed to git**: Public if repo is public
 - **Logs**: Visible to anyone with access
 - **Unencrypted files**: Stolen by anyone with disk access
 
 ### 🤔 Conditional (with safeguards)
+
 - **Environment variables**: OK for development, not ideal for production
 - **Config files**: Only if encrypted and access-controlled
 - **localStorage (browser)**: Vulnerable to XSS, don't store tokens
 - **cookies**: OK if httpOnly + Secure + SameSite flags set
 
 ### ✅ Best Practice
+
 - **Environment variables** (development)
 - **Secrets management systems** (production):
   - AWS Secrets Manager
@@ -67,6 +70,7 @@
 ## Environment Variables in Production
 
 Using `.env` files in production is not ideal but acceptable if:
+
 - Environment variables are protected
 - Secrets are encrypted
 - Access is monitored
@@ -76,6 +80,7 @@ Using `.env` files in production is not ideal but acceptable if:
 ## Real-World Usage
 
 Every production system needs secure storage:
+
 - Backend services: Use Vault/Secrets Manager
 - Microservices: Share secrets via secure backend
 - Mobile apps: Don't store secrets (use backend)

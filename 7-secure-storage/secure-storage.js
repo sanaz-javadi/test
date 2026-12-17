@@ -53,11 +53,7 @@ class SecureStorage {
 
     try {
       const iv = Buffer.from(stored.iv, 'hex');
-      const decipher = crypto.createDecipheriv(
-        stored.algorithm,
-        this.encryptionKey,
-        iv
-      );
+      const decipher = crypto.createDecipheriv(stored.algorithm, this.encryptionKey, iv);
 
       let decrypted = decipher.update(stored.encrypted, 'hex', 'utf8');
       decrypted += decipher.final('utf8');
@@ -70,7 +66,7 @@ class SecureStorage {
 
   // List all stored secrets (without values)
   listSecrets() {
-    return Object.keys(this.secrets).map(key => ({
+    return Object.keys(this.secrets).map((key) => ({
       key,
       timestamp: this.secrets[key].timestamp,
       algorithm: this.secrets[key].algorithm
@@ -105,7 +101,7 @@ const secrets = environmentSecrets[env];
 
 console.log(`Current environment: ${env}`);
 console.log('Loaded secrets:');
-Object.keys(secrets).forEach(key => {
+Object.keys(secrets).forEach((key) => {
   console.log(`  ${key}: ${secrets[key].substring(0, 20)}...`);
 });
 console.log();
@@ -156,7 +152,7 @@ console.log(`✓ api_key: ${apiKey.value}\n`);
 // List secrets
 console.log('Listing stored secrets (without exposing values):');
 const list = storage.listSecrets();
-list.forEach(item => {
+list.forEach((item) => {
   console.log(`  - ${item.key} (${item.algorithm})`);
 });
 console.log();

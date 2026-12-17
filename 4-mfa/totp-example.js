@@ -26,12 +26,12 @@ class TOTPManager {
 
     // Extract dynamic binary code (DBC)
     const offset = digest[digest.length - 1] & 0xf;
-    const dbc = (
-      ((digest[offset] & 0x7f) << 24) |
-      ((digest[offset + 1] & 0xff) << 16) |
-      ((digest[offset + 2] & 0xff) << 8) |
-      (digest[offset + 3] & 0xff)
-    ) >>> 0;
+    const dbc =
+      (((digest[offset] & 0x7f) << 24) |
+        ((digest[offset + 1] & 0xff) << 16) |
+        ((digest[offset + 2] & 0xff) << 8) |
+        (digest[offset + 3] & 0xff)) >>>
+      0;
 
     // Extract 6 digits
     const totp = (dbc % 1000000).toString().padStart(6, '0');
@@ -52,12 +52,12 @@ class TOTPManager {
 
       const digest = hmac.digest();
       const offset = digest[digest.length - 1] & 0xf;
-      const dbc = (
-        ((digest[offset] & 0x7f) << 24) |
-        ((digest[offset + 1] & 0xff) << 16) |
-        ((digest[offset + 2] & 0xff) << 8) |
-        (digest[offset + 3] & 0xff)
-      ) >>> 0;
+      const dbc =
+        (((digest[offset] & 0x7f) << 24) |
+          ((digest[offset + 1] & 0xff) << 16) |
+          ((digest[offset + 2] & 0xff) << 8) |
+          (digest[offset + 3] & 0xff)) >>>
+        0;
 
       const totp = (dbc % 1000000).toString().padStart(6, '0');
 
@@ -73,10 +73,7 @@ class TOTPManager {
   generateBackupCodes(count = 10) {
     const codes = [];
     for (let i = 0; i < count; i++) {
-      const code = crypto
-        .randomBytes(4)
-        .toString('hex')
-        .toUpperCase();
+      const code = crypto.randomBytes(4).toString('hex').toUpperCase();
       codes.push(`${code.substring(0, 4)}-${code.substring(4)}`);
     }
     return codes;
@@ -86,8 +83,10 @@ class TOTPManager {
   getQRCodeURI(secret, accountName, issuer = 'MyApp') {
     const encodedAccount = encodeURIComponent(accountName);
     const encodedIssuer = encodeURIComponent(issuer);
-    return `otpauth://totp/${encodedIssuer}:${encodedAccount}?` +
-           `secret=${secret}&issuer=${encodedIssuer}`;
+    return (
+      `otpauth://totp/${encodedIssuer}:${encodedAccount}?` +
+      `secret=${secret}&issuer=${encodedIssuer}`
+    );
   }
 }
 
@@ -126,7 +125,7 @@ console.log(`   ✓ Generated secret: ${secret}`);
 // Generate backup codes
 user.backupCodes = totpManager.generateBackupCodes(10);
 console.log(`   ✓ Generated backup codes:`);
-user.backupCodes.slice(0, 3).forEach(code => {
+user.backupCodes.slice(0, 3).forEach((code) => {
   console.log(`     - ${code}`);
 });
 console.log(`     ... (7 more)\n`);

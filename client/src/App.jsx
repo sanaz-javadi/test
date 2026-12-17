@@ -18,7 +18,7 @@ export default function App() {
     { label: '📱 MFA/TOTP', component: MFA },
     { label: '🔄 Refresh Tokens', component: RefreshTokens },
     { label: '🔒 Password Hashing', component: PasswordHashing },
-    { label: '🗝️ Secure Storage', component: SecureStorage },
+    { label: '🗝️ Secure Storage', component: SecureStorage }
   ];
 
   const ActiveComponent = tabs[activeTab].component;

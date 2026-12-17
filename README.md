@@ -6,7 +6,8 @@ Based on the YouTube video: "7 Authentication Concepts Every Senior Developer Sh
 
 ## 🚀 Quick Start
 
-### Option 1: Run React + Node.js (Recommended) 
+### Option 1: Run React + Node.js (Recommended)
+
 ```bash
 # Terminal 1: Start Backend (Port 5000)
 cd server
@@ -24,6 +25,7 @@ Then open **http://localhost:3000** in your browser! 🎉
 **[Detailed React Instructions →](RUN_REACT_APP.md)**
 
 ### Option 2: Run Console Demos Only
+
 ```bash
 npm install
 node 1-sessions/server.js    # Run any concept demo
@@ -72,7 +74,7 @@ authentication/
 ✅ **Working Examples** - Try each concept with forms  
 ✅ **Instant Feedback** - See results in real-time  
 ✅ **Console Demos** - Educational Node.js examples  
-✅ **Detailed Docs** - README for each concept  
+✅ **Detailed Docs** - README for each concept
 
 ## Demo Credentials
 
@@ -84,6 +86,7 @@ Password: password123
 ## Learning Path
 
 **Start here:**
+
 1. Read `RUN_REACT_APP.md` to get the app running
 2. Click through each tab in the React app
 3. Try the interactive forms

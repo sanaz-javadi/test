@@ -1,0 +1,8 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# Run linting before push
+npm run lint
+
+# Run tests before push
+npm test

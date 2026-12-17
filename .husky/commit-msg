@@ -1,0 +1,18 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# Enforce commit message format
+# Commit message should not be empty
+if [ -z "$(cat $1 | tr -d '[:space:]')" ]; then
+  echo "❌ Commit message cannot be empty"
+  exit 1
+fi
+
+# Commit message should be at least 10 characters
+msg_length=$(cat $1 | wc -c)
+if [ "$msg_length" -lt 10 ]; then
+  echo "❌ Commit message should be at least 10 characters long"
+  exit 1
+fi
+
+echo "✅ Commit message is valid"

@@ -84,7 +84,8 @@ Why Token Rotation?
       <h2>🔄 Concept 5: Refresh Tokens - Token Lifecycle</h2>
 
       <div className={styles.infoBox}>
-        Use short-lived access tokens + long-lived refresh tokens. When access token expires, use refresh token to get a new one.
+        Use short-lived access tokens + long-lived refresh tokens. When access token expires, use
+        refresh token to get a new one.
       </div>
 
       <div className={styles.demoSection}>
@@ -118,7 +119,9 @@ Why Token Rotation?
         <h3>Token Rotation Process:</h3>
         <div className={styles.flowDiagram}>
           <div>1️⃣ User logs in</div>
-          <div style={{ color: '#28a745' }}>✅ Get: Access Token (15 min) + Refresh Token (7 days)</div>
+          <div style={{ color: '#28a745' }}>
+            ✅ Get: Access Token (15 min) + Refresh Token (7 days)
+          </div>
           <div>2️⃣ Make API requests with Access Token</div>
           <div>3️⃣ Access Token expires → 401 error</div>
           <div style={{ color: '#28a745' }}>✅ Send Refresh Token → get new Access Token</div>
@@ -127,7 +130,8 @@ Why Token Rotation?
       </div>
 
       <div className={styles.infoBox} style={{ marginTop: '20px' }}>
-        <strong>Why:</strong> Limits damage if token is stolen. Access token is short-lived, refresh token can be revoked instantly.
+        <strong>Why:</strong> Limits damage if token is stolen. Access token is short-lived, refresh
+        token can be revoked instantly.
       </div>
     </div>
   );

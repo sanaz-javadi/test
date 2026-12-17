@@ -73,13 +73,13 @@ class OAuthProvider {
 
     // Simulate user data from provider
     const users = {
-      'user001': {
+      user001: {
         id: 'user001',
         name: 'Alice Johnson',
         email: 'alice@example.com',
         picture: 'https://example.com/alice.jpg'
       },
-      'user002': {
+      user002: {
         id: 'user002',
         name: 'Bob Smith',
         email: 'bob@example.com',
@@ -108,12 +108,14 @@ class OAuthClient {
 
   // Step 1: Generate login URL
   getLoginUrl(state) {
-    return `https://oauth-provider.com/authorize?` +
-           `client_id=${this.clientId}&` +
-           `redirect_uri=${this.redirectUri}&` +
-           `response_type=code&` +
-           `scope=openid%20profile%20email&` +
-           `state=${state}`;
+    return (
+      `https://oauth-provider.com/authorize?` +
+      `client_id=${this.clientId}&` +
+      `redirect_uri=${this.redirectUri}&` +
+      `response_type=code&` +
+      `scope=openid%20profile%20email&` +
+      `state=${state}`
+    );
   }
 
   // Step 2: Handle callback and exchange code
@@ -121,11 +123,7 @@ class OAuthClient {
     console.log(`   Received authorization code: ${code}`);
 
     // Exchange code for access token (this happens backend-to-backend)
-    const tokenResponse = provider.exchangeCodeForToken(
-      code,
-      this.clientId,
-      this.clientSecret
-    );
+    const tokenResponse = provider.exchangeCodeForToken(code, this.clientId, this.clientSecret);
 
     if (tokenResponse.error) {
       return { error: tokenResponse.error };

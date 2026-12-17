@@ -14,12 +14,14 @@ Session-based authentication stores user state on the server. When a user logs i
 6. Server looks up session ID to identify user
 
 ## Pros
+
 - ✅ Server has complete control
 - ✅ Can revoke sessions instantly
 - ✅ Automatic logout after inactivity
 - ✅ Browser handles cookies automatically
 
 ## Cons
+
 - ❌ Requires server memory/database
 - ❌ Difficult to scale across multiple servers
 - ❌ CSRF attacks possible (requires CSRF tokens)
@@ -35,6 +37,7 @@ Session-based authentication stores user state on the server. When a user logs i
 ## Real-World Usage
 
 This is what you use when:
+
 - Building traditional web applications
 - Need instant session revocation
 - Server is single-instance or clustered with shared store

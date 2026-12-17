@@ -3,6 +3,7 @@
 ## Why Hash Passwords?
 
 Never store plain text passwords. If your database is compromised, attackers have all user passwords. Password hashing creates a one-way transformation that:
+
 - Cannot be reversed
 - Is difficult to brute force
 - Verifies password without storing it
@@ -22,11 +23,13 @@ Never store plain text passwords. If your database is compromised, attackers hav
 ## Password Hashing Algorithms
 
 ### ❌ Bad (Don't Use)
+
 - **MD5**: Cryptographically broken, fast (bad for passwords)
 - **SHA-1/SHA-256**: Too fast, vulnerable to GPU/ASIC attacks
 - **Unsalted hashes**: Vulnerable to rainbow tables
 
 ### ✅ Good
+
 - **bcrypt**: Industry standard
   - Adaptive: gets slower over time
   - Built-in salt
@@ -45,6 +48,7 @@ Never store plain text passwords. If your database is compromised, attackers hav
   - Recommended for new projects
 
 ### Medium
+
 - **PBKDF2**: Industry accepted but slower to compute
   - Requires many iterations
   - No memory hardness
@@ -52,6 +56,7 @@ Never store plain text passwords. If your database is compromised, attackers hav
 ## Salts
 
 A salt is random data added to the password before hashing:
+
 - Prevents identical passwords from hashing to same value
 - Defeats rainbow table attacks
 - Always use cryptographically secure random salts
@@ -85,6 +90,7 @@ A salt is random data added to the password before hashing:
 ## Real-World Usage
 
 Every application needs password hashing:
+
 - Always hash on backend (never frontend)
 - Hash immediately after validation
 - Never log or transmit plain passwords

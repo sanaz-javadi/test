@@ -77,7 +77,8 @@ Key Security Points:
       <h2>🌐 Concept 3: OAuth 2.0 - Delegated Authorization</h2>
 
       <div className={styles.infoBox}>
-        OAuth allows users to log in with third-party accounts (Google, GitHub) without sharing passwords.
+        OAuth allows users to log in with third-party accounts (Google, GitHub) without sharing
+        passwords.
       </div>
 
       <div className={styles.demoSection}>

@@ -7,6 +7,7 @@ JWT is a stateless authentication method where the server signs a token containi
 ## Token Structure
 
 A JWT has three parts separated by dots:
+
 ```
 eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
 ```
@@ -25,6 +26,7 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4
 6. Server verifies signature and validates token
 
 ## Pros
+
 - ✅ Stateless (no server storage needed)
 - ✅ Scales easily across multiple servers
 - ✅ Self-contained (all info in token)
@@ -32,6 +34,7 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4
 - ✅ Can include metadata/claims
 
 ## Cons
+
 - ❌ Cannot revoke instantly (token valid until expiry)
 - ❌ Token size is larger
 - ❌ Cannot store sensitive data (token is readable)
@@ -48,6 +51,7 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4
 ## Real-World Usage
 
 Use JWT when:
+
 - Building APIs (REST, GraphQL)
 - Need stateless authentication
 - Scaling across microservices

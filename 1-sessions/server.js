@@ -49,8 +49,8 @@ class SessionManager {
 
 // User database (mock)
 const users = {
-  'user1': { id: 'user1', username: 'alice', password: 'hashedpass123' },
-  'user2': { id: 'user2', username: 'bob', password: 'hashedpass456' }
+  user1: { id: 'user1', username: 'alice', password: 'hashedpass123' },
+  user2: { id: 'user2', username: 'bob', password: 'hashedpass456' }
 };
 
 // Authentication middleware

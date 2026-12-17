@@ -98,7 +98,8 @@ Next request without valid sessionId will be rejected!
       <h2>🔑 Concept 1: Sessions - Stateful Authentication</h2>
 
       <div className={styles.infoBox}>
-        Sessions store user state on the server. When you log in, the server creates a session and sends a session ID in a cookie.
+        Sessions store user state on the server. When you log in, the server creates a session and
+        sends a session ID in a cookie.
       </div>
 
       <div className={styles.demoSection}>

@@ -47,11 +47,13 @@ Refresh tokens solve the problem of token expiration in JWT-based systems. Inste
 ## Refresh Token Rotation
 
 Modern best practice: Issue new refresh token with each access token renewal
+
 - Old refresh token is invalidated
 - If unauthorized refresh, all tokens revoked (device compromised)
 - Prevents token reuse attacks
 
 ## Pros
+
 - ✅ Limits damage if access token stolen
 - ✅ Users stay logged in without storing long-lived tokens
 - ✅ Can revoke refresh tokens immediately
@@ -59,6 +61,7 @@ Modern best practice: Issue new refresh token with each access token renewal
 - ✅ Supports token rotation/refresh
 
 ## Cons
+
 - ❌ More complex implementation
 - ❌ Requires secure token storage
 - ❌ Refresh endpoint must be highly available
@@ -67,6 +70,7 @@ Modern best practice: Issue new refresh token with each access token renewal
 ## Real-World Usage
 
 Use refresh tokens for:
+
 - APIs with stateless architecture
 - Mobile apps
 - Single-page applications (SPAs)

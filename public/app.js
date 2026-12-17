@@ -11,11 +11,11 @@ let currentAuthCode = null;
 function showTab(tabIndex) {
   // Hide all tabs
   const tabs = document.querySelectorAll('.tab-content');
-  tabs.forEach(tab => tab.classList.remove('active'));
+  tabs.forEach((tab) => tab.classList.remove('active'));
 
   // Remove active class from all buttons
   const buttons = document.querySelectorAll('.tab-btn');
-  buttons.forEach(btn => btn.classList.remove('active'));
+  buttons.forEach((btn) => btn.classList.remove('active'));
 
   // Show selected tab
   document.getElementById(`tab${tabIndex}`).classList.add('active');
@@ -38,7 +38,7 @@ function escapeHtml(text) {
     '"': '&quot;',
     "'": '&#039;'
   };
-  return text.replace(/[&<>"']/g, m => map[m]);
+  return text.replace(/[&<>"']/g, (m) => map[m]);
 }
 
 async function apiCall(endpoint, data) {
@@ -120,12 +120,16 @@ async function sessionLogout() {
 
   if (result.success) {
     currentSessionId = null;
-    showOutput('session-output', `
+    showOutput(
+      'session-output',
+      `
 ✅ <strong>Logout Successful!</strong><br><br>
 🗑️ Session destroyed from server<br>
 🍪 Cookie will be cleared by browser<br><br>
 Next request without valid sessionId will be rejected!
-    `, 'success');
+    `,
+      'success'
+    );
   }
 }
 
@@ -179,9 +183,13 @@ async function jwtVerify() {
 ✓ Signature verified<br>
 ✓ Token not expired<br><br>
 Payload:<br>
-${JSON.stringify(result.payload, null, 2).split('\n').map(line =>
-  `<code style="background:#fff; padding:2px; display:block;">${escapeHtml(line)}</code>`
-).join('')}
+${JSON.stringify(result.payload, null, 2)
+  .split('\n')
+  .map(
+    (line) =>
+      `<code style="background:#fff; padding:2px; display:block;">${escapeHtml(line)}</code>`
+  )
+  .join('')}
     `;
     showOutput('jwt-output', output, 'success');
   } else {
@@ -260,7 +268,8 @@ async function mfaGenerateSecret() {
 4. Server verifies code matches what it generated<br><br>
 👉 Enter a 6-digit code below and try "Verify Code"!
     `;
-    document.getElementById('mfa-qr').innerHTML = `<img src="${result.qrCode}" alt="QR Code" class="qr-code">`;
+    document.getElementById('mfa-qr').innerHTML =
+      `<img src="${result.qrCode}" alt="QR Code" class="qr-code">`;
     document.getElementById('mfa-qr').style.display = 'block';
     showOutput('mfa-output', output, 'success');
   }

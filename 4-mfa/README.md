@@ -34,6 +34,7 @@ Multi-Factor Authentication requires users to verify their identity using multip
 ## TOTP Deep Dive
 
 TOTP (RFC 6238) uses:
+
 - A shared secret between server and client
 - Current time (divided into 30-second intervals)
 - HMAC-SHA1 to generate 6-digit codes
@@ -57,6 +58,7 @@ Formula: `TOTP = HMAC-SHA1(secret, time) % 1000000`
 ```
 
 ## Pros
+
 - ✅ Significantly increases security
 - ✅ Protects against password reuse/bruteforce
 - ✅ TOTP works offline (no server call needed)
@@ -64,6 +66,7 @@ Formula: `TOTP = HMAC-SHA1(secret, time) % 1000000`
 - ✅ User controls which devices need MFA
 
 ## Cons
+
 - ❌ User experience friction
 - ❌ Support burden (lost codes, etc.)
 - ❌ Implementation complexity
@@ -72,6 +75,7 @@ Formula: `TOTP = HMAC-SHA1(secret, time) % 1000000`
 ## Real-World Usage
 
 Implement MFA for:
+
 - Admin/privileged accounts (required)
 - Financial accounts (banking, payment)
 - Email accounts (recovery method)

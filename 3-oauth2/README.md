@@ -41,6 +41,7 @@ OAuth 2.0 is an authorization framework that allows users to grant third-party a
 5. **PKCE** (for mobile apps and SPAs)
 
 ## Pros
+
 - ✅ Users don't share passwords with app
 - ✅ Users can revoke access anytime
 - ✅ Less password reuse
@@ -48,6 +49,7 @@ OAuth 2.0 is an authorization framework that allows users to grant third-party a
 - ✅ Fine-grained permissions (scopes)
 
 ## Cons
+
 - ❌ Complex setup and configuration
 - ❌ Depends on external provider
 - ❌ User data limited by provider's API
@@ -56,6 +58,7 @@ OAuth 2.0 is an authorization framework that allows users to grant third-party a
 ## Real-World Usage
 
 Use OAuth 2.0 when:
+
 - Implementing social login (Sign in with Google/GitHub/Facebook)
 - Integrating with third-party services
 - Accessing user data from other platforms

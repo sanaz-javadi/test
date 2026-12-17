@@ -90,7 +90,8 @@ Constant-Time Comparison:
       <h2>🔒 Concept 6: Password Hashing - Secure Storage</h2>
 
       <div className={styles.infoBox}>
-        Never store plain passwords. Hash them with bcrypt/scrypt/Argon2 instead. Hashing is one-way and can't be reversed.
+        Never store plain passwords. Hash them with bcrypt/scrypt/Argon2 instead. Hashing is one-way
+        and can't be reversed.
       </div>
 
       <div className={styles.demoSection}>
@@ -144,7 +145,8 @@ Constant-Time Comparison:
       </div>
 
       <div className={styles.infoBox} style={{ marginTop: '20px' }}>
-        <strong>Key point:</strong> Same password produces different hash each time (due to random salt)
+        <strong>Key point:</strong> Same password produces different hash each time (due to random
+        salt)
       </div>
     </div>
   );

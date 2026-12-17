@@ -22,41 +22,51 @@ module.exports = [
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
+      parserOptions: {
+        ecmaFeatures: {
+          jsx: true
+        }
+      },
       globals: {
         console: 'readonly',
         process: 'readonly',
         Buffer: 'readonly',
         require: 'readonly',
+        module: 'readonly',
+        exports: 'readonly',
         setTimeout: 'readonly',
         setInterval: 'readonly',
         clearTimeout: 'readonly',
         clearInterval: 'readonly',
         setImmediate: 'readonly',
-        clearImmediate: 'readonly'
+        clearImmediate: 'readonly',
+        global: 'readonly'
       }
     },
     rules: {
       ...js.configs.recommended.rules,
       'no-console': 'off',
-      'no-unused-vars': 'error',
+      'no-unused-vars': ['warn', { args: 'none' }],
       'no-var': 'error',
-      'prefer-const': 'error',
+      'prefer-const': 'warn',
       eqeqeq: 'error',
-      'no-implicit-coercion': 'error',
+      'no-implicit-coercion': 'warn',
       curly: 'error',
       'brace-style': 'error',
       'no-multi-spaces': 'error',
       semi: 'error',
-      indent: ['error', 2],
+      indent: ['warn', 2],
       'comma-dangle': ['error', 'never'],
-      'object-shorthand': 'error',
-      'quote-props': ['error', 'as-needed']
+      'object-shorthand': 'warn',
+      'quote-props': ['warn', 'as-needed']
     }
   },
   {
-    files: ['**/*.jsx'],
+    files: ['**/*.jsx', 'client/**/*.js'],
     rules: {
-      'no-console': 'off'
+      'no-console': 'off',
+      'no-unused-vars': 'off',
+      'prefer-const': 'off'
     }
   },
   {

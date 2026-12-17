@@ -15,9 +15,7 @@ class PasswordHasher {
     const salt = crypto.randomBytes(16).toString('hex');
 
     // Simulate bcrypt computation (normally much slower)
-    const hash = crypto
-      .pbkdf2Sync(password, salt, 100000, 32, 'sha256')
-      .toString('hex');
+    const hash = crypto.pbkdf2Sync(password, salt, 100000, 32, 'sha256').toString('hex');
 
     // Format: $2b$cost$salt$hash (bcrypt format)
     return `bcrypt$${this.cost}$${salt}$${hash}`;
@@ -29,9 +27,7 @@ class PasswordHasher {
     const [, algorithm, cost, salt, originalHash] = parts;
 
     // Re-hash with same salt
-    const verifyHash = crypto
-      .pbkdf2Sync(password, salt, 100000, 32, 'sha256')
-      .toString('hex');
+    const verifyHash = crypto.pbkdf2Sync(password, salt, 100000, 32, 'sha256').toString('hex');
 
     // Compare hashes (constant-time comparison to prevent timing attacks)
     return this.constantTimeCompare(verifyHash, originalHash);

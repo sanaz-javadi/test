@@ -11,12 +11,14 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(session({
-  secret: 'learning-secret',
-  resave: false,
-  saveUninitialized: true,
-  cookie: { httpOnly: true }
-}));
+app.use(
+  session({
+    secret: 'learning-secret',
+    resave: false,
+    saveUninitialized: true,
+    cookie: { httpOnly: true }
+  })
+);
 
 // In-memory storage for demo
 const demoData = {
@@ -74,12 +76,14 @@ app.post('/api/jwt/create', (req, res) => {
 
   // Simple JWT creation (not real JWT, just for demo)
   const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64');
-  const payload = Buffer.from(JSON.stringify({
-    userId,
-    username,
-    iat: Math.floor(Date.now() / 1000),
-    exp: Math.floor(Date.now() / 1000) + 3600
-  })).toString('base64');
+  const payload = Buffer.from(
+    JSON.stringify({
+      userId,
+      username,
+      iat: Math.floor(Date.now() / 1000),
+      exp: Math.floor(Date.now() / 1000) + 3600
+    })
+  ).toString('base64');
   const signature = 'signature_' + crypto.randomBytes(16).toString('hex');
 
   const token = `${header}.${payload}.${signature}`;
@@ -226,7 +230,10 @@ app.post('/api/hashing/hash', (req, res) => {
   const { password } = req.body;
 
   // Simple hash simulation (not real bcrypt)
-  const hash = crypto.createHash('sha256').update(password + 'salt123').digest('hex');
+  const hash = crypto
+    .createHash('sha256')
+    .update(password + 'salt123')
+    .digest('hex');
 
   res.json({
     success: true,
@@ -239,7 +246,10 @@ app.post('/api/hashing/hash', (req, res) => {
 app.post('/api/hashing/verify', (req, res) => {
   const { password, hash } = req.body;
 
-  const reHash = crypto.createHash('sha256').update(password + 'salt123').digest('hex');
+  const reHash = crypto
+    .createHash('sha256')
+    .update(password + 'salt123')
+    .digest('hex');
 
   res.json({
     success: reHash === hash,

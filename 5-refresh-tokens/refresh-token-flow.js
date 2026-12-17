@@ -9,7 +9,8 @@ class RefreshTokenManager {
   }
 
   // Generate access token (short-lived)
-  generateAccessToken(userId, expiresIn = 900) { // 15 minutes
+  generateAccessToken(userId, expiresIn = 900) {
+    // 15 minutes
     return {
       type: 'access',
       userId,
@@ -20,7 +21,8 @@ class RefreshTokenManager {
   }
 
   // Generate refresh token (long-lived)
-  generateRefreshToken(userId, expiresIn = 604800) { // 7 days
+  generateRefreshToken(userId, expiresIn = 604800) {
+    // 7 days
     const token = 'refresh_' + crypto.randomBytes(32).toString('hex');
     this.refreshTokens[token] = {
       type: 'refresh',
@@ -41,7 +43,8 @@ class RefreshTokenManager {
     }
 
     // Simulate checking token signature and expiration
-    if (Date.now() > 1234567890000) { // Using fake timestamp for demo
+    if (Date.now() > 1234567890000) {
+      // Using fake timestamp for demo
       return { valid: false, reason: 'Token expired' };
     }
 
@@ -73,8 +76,7 @@ class RefreshTokenManager {
     const newRefreshToken = this.generateRefreshToken(tokenData.userId);
 
     // Update rotation count
-    this.refreshTokens[newRefreshToken].rotationCount =
-      tokenData.rotationCount + 1;
+    this.refreshTokens[newRefreshToken].rotationCount = tokenData.rotationCount + 1;
 
     // Revoke old refresh token
     this.revokeRefreshToken(oldRefreshToken);
@@ -133,7 +135,9 @@ console.log(`   ✓ Access token: ${accessToken.token}`);
 console.log(`     Expires in: ${(accessToken.expiresAt - Date.now()) / 1000} seconds\n`);
 
 console.log(`   ✓ Refresh token: ${refreshToken.substring(0, 20)}...`);
-console.log(`     Expires in: ${(tokenManager.refreshTokens[refreshToken].expiresAt - Date.now()) / 1000} seconds\n`);
+console.log(
+  `     Expires in: ${(tokenManager.refreshTokens[refreshToken].expiresAt - Date.now()) / 1000} seconds\n`
+);
 
 // Step 2: Make API request with access token
 console.log('Step 2: Make API request with access token');
@@ -169,7 +173,9 @@ if (refreshResult.success) {
   const anotherRefresh = tokenManager.refreshAccessToken(newRefreshToken);
   if (anotherRefresh.success) {
     console.log(`   ✓ New access token issued`);
-    console.log(`   ✓ Token rotation count: ${tokenManager.refreshTokens[anotherRefresh.refreshToken].rotationCount}\n`);
+    console.log(
+      `   ✓ Token rotation count: ${tokenManager.refreshTokens[anotherRefresh.refreshToken].rotationCount}\n`
+    );
   }
 
   // Step 7: Logout - revoke all tokens

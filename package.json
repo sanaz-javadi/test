@@ -15,7 +15,8 @@
     "demo:mfa": "node 4-mfa/totp-example.js",
     "demo:refresh": "node 5-refresh-tokens/refresh-token-flow.js",
     "demo:hashing": "node 6-password-hashing/hashing-example.js",
-    "demo:storage": "node 7-secure-storage/secure-storage.js"
+    "demo:storage": "node 7-secure-storage/secure-storage.js",
+    "prepare": "husky"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
@@ -25,11 +26,22 @@
     "jsonwebtoken": "^9.0.0",
     "speakeasy": "^2.0.0"
   },
+  "lint-staged": {
+    "*.{js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css}": [
+      "prettier --write"
+    ]
+  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
     "prettier": "^3.10.3"
   }
 }
